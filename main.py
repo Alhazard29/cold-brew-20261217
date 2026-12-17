@@ -17,6 +17,8 @@ def main() -> None:
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(ENTRY)
+        handle.flush()
+        os.fsync(handle.fileno())
     os.chmod(path, 0o644)
 
 
